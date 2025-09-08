@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Happy Birthday Shrivardhini! ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family:'Poppins', sans-serif;
+  background:#000;
+  color:white;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* Stars background */
+.stars{
+  position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;
+}
+.star{
+  position:absolute;width:2px;height:2px;background:white;border-radius:50%;
+}
+
+/* Countdown only visible initially */
+#countdown-wrapper{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  display:flex;justify-content:center;align-items:center;
+  background:#000;
+  z-index:999;
+  flex-direction:column;
+}
+#countdown{
+  font-size:3em;
+  color:#ff69b4;
+  text-align:center;
+  animation:glow 2s ease-in-out infinite;
+}
+@keyframes glow{
+  0%,100%{text-shadow:0 0 10px #ff69b4;}
+  50%{text-shadow:0 0 30px #ff1493;}
+}
+
+/* Full page hidden initially */
+#full-content{display:none; opacity:0; transition:opacity 2s ease;}
+
+/* Header */
+.header{text-align:center;padding:50px 0;font-family:'Dancing Script',cursive;
+background:linear-gradient(45deg,#ff69b4,#ff1493,#9400d3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:3em;}
+
+/* Message */
+.bestie-message{background:rgba(255,105,180,0.15);padding:30px;border-radius:20px;max-width:700px;margin:30px auto;border:2px solid #ff69b4;text-align:center;backdrop-filter:blur(6px);}
+.message-title{font-size:2em;color:#ff69b4;font-family:'Dancing Script',cursive;margin-bottom:10px;}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;padding:20px;max-width:1200px;margin:0 auto;}
+.photo-card img{width:100%;border-radius:20px;border:3px solid #ff69b4;transition:transform 0.3s;box-shadow:0 0 20px rgba(255,105,180,0.5);}
+.photo-card img:hover{transform:scale(1.05);}
+
+/* ❤️ Hearts after page appears */
+.heart{position:fixed;font-size:20px;animation:fall linear infinite;}
+@keyframes fall{from{transform:translateY(-100vh) rotate(0deg);}to{transform:translateY(100vh) rotate(360deg);}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<!-- Countdown wrapper -->
+<div id="countdown-wrapper">
+  <div id="countdown">Loading countdown...</div>
+</div>
+
+<!-- Full birthday content (hidden initially) -->
+<div id="full-content">
+  <div class="header">
+    <h1>Happy Birthday Shrivardhini</h1>
+    <h2>Sweet 19 ✨</h2>
+  </div>
+
+  <div class="bestie-message">
+    <div class="message-title">Hello Shri 💖</div>
+    <p>
+      Happy Birthday! 🌸  
+      Thank you for being such an amazing friend.  
+      Here’s to many more memories together.  
+      <br><br>Ur best Bud 😈,<br>Aslam ⭐
+    </p>
+  </div>
+
+  <div class="gallery">
+    <div class="photo-card"><img src="HAPPY BDAY/1.jpg"></div>
+    <div class="photo-card"><img src="HAPPY BDAY/2.jpg"></div>
+    <div class="photo-card"><img src="HAPPY BDAY/3.jpg"></div>
+    <div class="photo-card"><img src="HAPPY BDAY/4.jpg"></div>
+    <div class="photo-card"><img src="HAPPY BDAY/5.jpg"></div>
+    <div class="photo-card"><img src="HAPPY BDAY/6.jpg"></div>
+    <div class="photo-card"><img src="HAPPY BDAY/7.jpg"></div>
+    <div class="photo-card"><img src="HAPPY BDAY/8.jpg"></div>
+    <div class="photo-card"><img src="HAPPY BDAY/9.jpg"></div>
+    <div class="photo-card"><img src="HAPPY BDAY/10.jpg"></div>
+  </div>
+</div>
+
+<script>
+// Simple stars
+function createStars(){
+  const starsContainer=document.getElementById('stars');
+  for(let i=0;i<100;i++){
+    const star=document.createElement('div');
+    star.className='star';
+    star.style.left=Math.random()*100+'%';
+    star.style.top=Math.random()*100+'%';
+    starsContainer.appendChild(star);
+  }
+}
+createStars();
+
+// Countdown logic
+function updateCountdown(){
+  const now=new Date();
+  const currentYear=now.getFullYear();
+  let birthday=new Date(currentYear,8,9); // Sept 9
+  if(now>birthday) birthday=new Date(currentYear+1,8,9);
+
+  const diff=birthday-now;
+  const days=Math.floor(diff/(1000*60*60*24));
+  const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const minutes=Math.floor((diff%(1000*60*60))/(1000*60));
+  const seconds=Math.floor((diff%(1000*60))/1000);
+
+  const countdownEl=document.getElementById('countdown');
+
+  if(diff<=0){
+    // Countdown complete, show full content
+    document.getElementById('countdown-wrapper').style.display='none';
+    const full=document.getElementById('full-content');
+    full.style.display='block';
+    setTimeout(()=>full.style.opacity=1,50);
+  } else {
+    countdownEl.innerHTML=`${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+</script>
+</body>
+</html>
