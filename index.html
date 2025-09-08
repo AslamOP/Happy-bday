@@ -120,12 +120,43 @@ function createStars(){
 }
 createStars();
 
+// Unlock function
+function unlockPage(){
+  document.getElementById('countdown-wrapper').style.display='none';
+  const full=document.getElementById('full-content');
+  full.style.display='block';
+  setTimeout(()=>full.style.opacity=1,50);
+
+  // Start falling hearts
+  setInterval(()=>{
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.innerHTML='💖';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.animationDuration=(3+Math.random()*5)+'s';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+  },500);
+}
+
 // Countdown logic
 function updateCountdown(){
   const now=new Date();
   const currentYear=now.getFullYear();
-  let birthday=new Date(currentYear,8,9); // Sept 9
-  if(now>birthday) birthday=new Date(currentYear+1,8,9);
+
+  // Target: Sept 9 at 00:00 midnight
+  let birthday=new Date(currentYear,8,9,0,0,0);
+
+  // If it is already Sept 9 after midnight → unlock immediately
+  if(now >= birthday && now.getDate()===9 && now.getMonth()===8){
+    unlockPage();
+    return;
+  }
+
+  // If past Sept 9 this year → next year
+  if(now > birthday){
+    birthday=new Date(currentYear+1,8,9,0,0,0);
+  }
 
   const diff=birthday-now;
   const days=Math.floor(diff/(1000*60*60*24));
@@ -134,15 +165,10 @@ function updateCountdown(){
   const seconds=Math.floor((diff%(1000*60))/1000);
 
   const countdownEl=document.getElementById('countdown');
+  countdownEl.innerHTML=`${days}d ${hours}h ${minutes}m ${seconds}s`;
 
   if(diff<=0){
-    // Countdown complete, show full content
-    document.getElementById('countdown-wrapper').style.display='none';
-    const full=document.getElementById('full-content');
-    full.style.display='block';
-    setTimeout(()=>full.style.opacity=1,50);
-  } else {
-    countdownEl.innerHTML=`${days}d ${hours}h ${minutes}m ${seconds}s`;
+    unlockPage();
   }
 }
 
